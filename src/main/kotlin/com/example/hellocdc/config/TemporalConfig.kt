@@ -12,22 +12,28 @@ import org.springframework.context.annotation.Configuration
 
 @Configuration
 class TemporalConfig {
-
-    @Value("\${temporal.connetion.target}")
+    @Value("\${temporal.connection.target}")
     private lateinit var temporalTarget: String
 
     @Value("\${temporal.namespace}")
-    private lateinit var temporalNamespace: String
+    private lateinit var temporalNamespace: String // dev, alpha, stg, prod, default
+
+
+    companion object {
+        const val FINANCIAL_TASK_QUEUE = "FINANCIAL_TASK_QUEUE"
+    }
 
     @Bean
-    fun workflowServiceStubs(): WorkflowServiceStubs {
+    fun workflowServiceStubs() : WorkflowServiceStubs {
         return WorkflowServiceStubs.newServiceStubs(
-            WorkflowServiceStubsOptions.newBuilder().setTarget(temporalTarget).build()
+            WorkflowServiceStubsOptions.newBuilder()
+                .setTarget(temporalTarget)
+                .build()
         )
     }
 
     @Bean
-    fun workflowClient(workflowServiceStubs: WorkflowServiceStubs): WorkflowClient {
+    fun workflowClient(workflowServiceStubs : WorkflowServiceStubs) : WorkflowClient {
         return WorkflowClient.newInstance(
             workflowServiceStubs,
             WorkflowClientOptions.newBuilder()
@@ -46,7 +52,4 @@ class TemporalConfig {
         return workFactory.newWorker(FINANCIAL_TASK_QUEUE)
     }
 
-    companion object {
-        const val FINANCIAL_TASK_QUEUE = "FINANCIAL_TASK_QUEUE"
-    }
 }

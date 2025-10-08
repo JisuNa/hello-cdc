@@ -1,15 +1,15 @@
 package com.example.hellocdc.service
 
-import com.example.hellocdc.config.TemporalConfig
-import com.example.hellocdc.temporal.activity.FinancialTransactionActivityImpl
-import com.example.hellocdc.temporal.workflow.FinancialTransactionWorkflow
-import com.example.hellocdc.temporal.workflow.FinancialTransactionWorkflowImpl
-import com.example.hellocdc.temporal.workflow.TransactionRequest
 import io.temporal.client.WorkflowClient
 import io.temporal.client.WorkflowOptions
 import io.temporal.worker.Worker
 import io.temporal.worker.WorkerFactory
 import jakarta.annotation.PostConstruct
+import com.example.hellocdc.config.TemporalConfig
+import com.example.hellocdc.temporal.activity.FinancialTransactionActivityImpl
+import com.example.hellocdc.temporal.workflow.FinancialTransactionWorkflowImpl
+import com.example.hellocdc.temporal.workflow.FinancialTransactionWorkflow
+import com.example.hellocdc.temporal.workflow.TransactionRequest
 import org.slf4j.LoggerFactory
 import org.springframework.stereotype.Service
 import java.time.Duration
@@ -19,7 +19,6 @@ class TemporalWorkflowService(
     private val workflowClient: WorkflowClient,
     private val workFactory: WorkerFactory,
     private val financialWorker: Worker,
-    private val financialTransactionActivity: FinancialTransactionActivityImpl,
     private val financialTransactionActivityImpl: FinancialTransactionActivityImpl
 ) {
 
@@ -27,7 +26,7 @@ class TemporalWorkflowService(
 
     @PostConstruct
     fun registerWorkflowAndActivities() {
-        financialWorker.registerWorkflowImplementationTypes(FinancialTransactionActivityImpl::class.java)
+        financialWorker.registerWorkflowImplementationTypes(FinancialTransactionWorkflowImpl::class.java)
         financialWorker.registerActivitiesImplementations(financialTransactionActivityImpl)
 
         runCatching {

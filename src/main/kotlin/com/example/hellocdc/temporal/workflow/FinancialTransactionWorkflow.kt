@@ -1,5 +1,6 @@
 package com.example.hellocdc.temporal.workflow
 
+import com.example.hellocdc.constatns.TransactionStatus
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonProperty
 import io.temporal.workflow.WorkflowInterface
@@ -15,11 +16,11 @@ interface FinancialTransactionWorkflow {
 
 data class TransactionRequest @JsonCreator constructor(
     @JsonProperty("transactionId") val transactionId: String,
-    @JsonProperty("fromAccountId") val fromAccountId: String,
-    @JsonProperty("toAccountId") val toAccountId: String,
+    @JsonProperty("fromAccountId") val fromAccountId: String?,
+    @JsonProperty("toAccountId") val toAccountId: String?,
     @JsonProperty("amount") val amount: BigDecimal,
     @JsonProperty("transactionType") val transactionType: String,
-    @JsonProperty("description") val description: String? = null,
+    @JsonProperty("description") val description: String? = null
 )
 
 data class TransactionResult @JsonCreator constructor(
@@ -30,5 +31,9 @@ data class TransactionResult @JsonCreator constructor(
 )
 
 enum class TransactionStatus {
-    PENDING, VALIDATING, PROCESSING, COMPLETED, FAILED
+    PENDING,
+    VALIDATING,
+    PROCESSING,
+    COMPLETED,
+    FAILED
 }
